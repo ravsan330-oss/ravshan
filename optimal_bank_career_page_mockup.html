@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Работа в Optimal Bank — Карьера</title>
+  <meta name="description" content="Карьера в Optimal Bank — цифровом банке. Стажировки, вакансии, истории сотрудников и возможности роста.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0ea5a4; /* teal */
+      --accent:#05668d;
+      --muted:#6b7280;
+      --bg:#f7fafc;
+      --card:#ffffff;
+      --radius:12px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    a{color:var(--brand);text-decoration:none}
+    header{background:linear-gradient(90deg, rgba(14,165,164,0.06), rgba(5,102,141,0.02));backdrop-filter: blur(4px);padding:18px 24px;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:var(--brand);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    .btn-primary{background:var(--brand);color:#042028;padding:10px 14px;border-radius:10px;font-weight:600}
+    .container{max-width:1100px;margin:24px auto;padding:0 20px}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 6px 24px rgba(2,6,23,0.06)}
+    .eyebrow{color:var(--muted);font-weight:600}
+    h1{margin:8px 0 12px;font-size:28px}
+    p.lead{color:var(--muted);line-height:1.5}
+
+    .quick-stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:linear-gradient(180deg,#ffffff,#f3f9f9);padding:12px;border-radius:10px;flex:1;text-align:center}
+    .stat strong{display:block;font-size:18px}
+
+    /* Benefits */
+    .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:24px}
+    .benefit{background:var(--card);padding:16px;border-radius:12px;display:flex;gap:12px;align-items:flex-start}
+    .benefit .icon{width:44px;height:44px;border-radius:8px;background:linear-gradient(180deg,var(--brand),var(--accent));color:white;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Jobs */
+    .jobs-area{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:28px}
+    .job-filters{background:var(--card);padding:18px;border-radius:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{padding:8px 10px;border-radius:999px;border:1px solid #e6eef0;background:white;cursor:pointer}
+    .chip.active{background:var(--brand);color:white;border-color:transparent}
+
+    .job-list{display:flex;flex-direction:column;gap:12px}
+    .job-card{background:var(--card);padding:16px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #eef6f6}
+    .job-meta{color:var(--muted);font-size:13px}
+    .apply{background:var(--brand);padding:10px 12px;border-radius:8px;font-weight:700}
+
+    /* Stories */
+    .stories{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .story{background:linear-gradient(180deg,#fff,#fbffff);padding:16px;border-radius:12px}
+    .story img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+
+    /* CTA footer */
+    .cta{background:var(--accent);color:white;padding:26px;border-radius:12px;margin-top:32px;display:flex;justify-content:space-between;align-items:center}
+
+    footer{margin-top:36px;padding:20px 0;color:var(--muted);font-size:14px}
+
+    /* modal */
+    .modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;transition:all .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal-card{background:white;padding:20px;border-radius:12px;width:720px;max-width:100%;}
+    .form-row{display:flex;gap:12px;flex-wrap:wrap}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0}
+
+    /* responsive */
+    @media(max-width:880px){
+      .hero{grid-template-columns:1fr}
+      .jobs-area{grid-template-columns:1fr}
+      header{padding:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo container" style="justify-content:flex-start">
+      <div class="mark" aria-hidden>OB</div>
+      <div>
+        <div style="font-weight:700">Optimal Bank</div>
+        <div style="font-size:12px;color:var(--muted)">Цифровой банк • Карьера</div>
+      </div>
+    </div>
+    <nav class="container" style="justify-content:flex-end;gap:14px">
+      <a href="#vacancies">Вакансии</a>
+      <a href="#stories">Истории</a>
+      <a href="#about">О компании</a>
+      <a class="btn-primary" href="#apply">Откликнуться</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Работа и карьера</div>
+        <h1>Создавай финансы будущего в Optimal Bank</h1>
+        <p class="lead">Мы — цифровой банк, где технологии и люди создают продукты, удобные миллионам пользователей. У нас — гибкий график, менторство и быстрый профессиональный рост.</p>
+
+        <div class="quick-stats" role="list">
+          <div class="stat"><strong>200+</strong><span style="color:var(--muted)">сотрудников</span></div>
+          <div class="stat"><strong>50+</strong><span style="color:var(--muted)">вакансий</span></div>
+          <div class="stat"><strong>6</strong><span style="color:var(--muted)">стажировок в году</span></div>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit"><div class="icon">A</div><div><strong>Гибкий график</strong><div style="color:var(--muted);font-size:13px">Выбирай офис/удалёнку</div></div></div>
+          <div class="benefit"><div class="icon">M</div><div><strong>Обучение</strong><div style="color:var(--muted);font-size:13px">Оплата курсов и конференций</div></div></div>
+          <div class="benefit"><div class="icon">T</div><div><strong>Командные ценности</strong><div style="color:var(--muted);font-size:13px">Прозрачность и поддержка</div></div></div>
+          <div class="benefit"><div class="icon">R</div><div><strong>Конкурентный пакет</strong><div style="color:var(--muted);font-size:13px">Зарплата + бонусы</div></div></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Отклик">
+        <h3 style="margin-top:0">Хочешь к нам?</h3>
+        <p style="color:var(--muted)">Выбери направление и откликнись за 2 шага.</p>
+        <div style="margin-top:12px">
+          <select id="quick-role" aria-label="Выбрать направление">
+            <option>Frontend</option>
+            <option>Data Science</option>
+            <option>Product</option>
+            <option>Marketing</option>
+          </select>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn-primary" onclick="openApply()">Откликнуться</button>
+          <a href="#vacancies" style="align-self:center;color:var(--muted)">Все вакансии</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:13px">
+          <strong>Менторская поддержка</strong>
+          <div>Персональный наставник на период адаптации</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="vacancies">
+      <div class="jobs-area">
+        <div>
+          <h2>Открытые вакансии</h2>
+          <div class="job-list" id="jobList">
+            <!-- job cards injected by JS -->
+          </div>
+        </div>
+
+        <aside class="job-filters">
+          <h4>Фильтры</h4>
+          <div style="font-size:13px;color:var(--muted)">Направление</div>
+          <div class="chips" id="chips">
+            <button class="chip active" data-filter="all">Все</button>
+            <button class="chip" data-filter="frontend">Frontend</button>
+            <button class="chip" data-filter="backend">Backend</button>
+            <button class="chip" data-filter="data">Data</button>
+            <button class="chip" data-filter="product">Product</button>
+            <button class="chip" data-filter="design">Design</button>
+          </div>
+
+          <div style="margin-top:12px;font-size:13px;color:var(--muted)">Опыт</div>
+          <div class="chips" style="margin-top:8px">
+            <button class="chip" data-exp="junior">Junior</button>
+            <button class="chip" data-exp="middle">Middle</button>
+            <button class="chip" data-exp="senior">Senior</button>
+          </div>
+
+          <div style="margin-top:16px">
+            <button class="btn-primary" onclick="resetFilters()">Сбросить</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="stories">
+      <h2>Истории сотрудников</h2>
+      <div class="stories">
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Сотрудник Optimal Bank">
+          <h3>Екатерина, Product Manager</h3>
+          <p style="color:var(--muted);font-size:14px">«Я пришла стажером — через два года веду свой продукт и команду из 6 человек»</p>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Команда">
+          <h3>Игорь, Data Engineer</h3>
+          <p style="color:var(--muted);font-size:14px">«Здесь я работаю с данными, которые помогают миллионам пользователей»</p>
+        </article>
+
+        <article class="story">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Офис">
+          <h3>Команда Design</h3>
+          <p style="color:var(--muted);font-size:14px">«Мы делаем интерфейсы, которые действительно помогают людям»</p>
+        </article>
+      </div>
+    </section>
+
+    <section style="margin-top:28px" id="about">
+      <h2>О компании</h2>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:260px;background:var(--card);padding:16px;border-radius:12px"> 
+          <h4>Миссия</h4>
+          <p style="color:var(--muted);">Делать финансовые сервисы доступными и понятными для миллионов людей с помощью технологий.</p>
+        </div>
+
+        <div style="flex:1;min-width:260px;background:var(--card);padding:16px;border-radius:12px">
+          <h4>Ценности</h4>
+          <ul style="color:var(--muted)">
+            <li>Инициативность</li>
+            <li>Прозрачность</li>
+            <li>Пользователь в центре</li>
+            <li>Непрерывное развитие</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta">
+      <div>
+        <h3 style="margin:0">Готов присоединиться к Optimal Bank?</h3>
+        <div style="color:#eaf7f7">Посмотри вакансии и отправь отклик в пару кликов.</div>
+      </div>
+      <div>
+        <button class="btn-primary" onclick="openApply()">Откликнуться</button>
+      </div>
+    </div>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="max-width:700px">© Optimal Bank 2025 — Карьера.  Адрес офиса, контакты HR: hr@optimalbank.example</div>
+        <div style="color:var(--muted)">Политика конфиденциальности • Условия</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal for apply -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card" role="document">
+      <button style="float:right;background:none;border:none;font-size:18px" onclick="closeApply()">✕</button>
+      <h3>Откликнуться на вакансию</h3>
+      <form id="applyForm">
+        <div class="form-row">
+          <div style="flex:1">
+            <label>Имя</label>
+            <input type="text" name="name" required>
+          </div>
+          <div style="width:180px">
+            <label>Телефон</label>
+            <input type="text" name="phone">
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <label>Электронная почта</label>
+          <input type="email" name="email" required>
+        </div>
+        <div style="margin-top:10px">
+          <label>Резюме (ссылка или файл)</label>
+          <input type="text" name="resume">
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn-primary" type="submit">Отправить</button>
+          <button type="button" onclick="closeApply()" style="background:#eef6f6;border-radius:8px;padding:10px">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const jobs = [
+      {id:1,title:'Frontend-разработчик',dept:'frontend',exp:'middle',loc:'Москва',desc:'React, TypeScript, интеграции с сервисами'},
+      {id:2,title:'Backend-разработчик (Go)',dept:'backend',exp:'middle',loc:'удаленно',desc:'Go, микросервисы, PostgreSQL'},
+      {id:3,title:'Аналитик данных',dept:'data',exp:'junior',loc:'Москва',desc:'SQL, Python, визуализация'},
+      {id:4,title:'Продуктовый менеджер',dept:'product',exp:'senior',loc:'Москва',desc:'Roadmap, метрики, cross-functional'},
+      {id:5,title:'UX/UI дизайнер',dept:'design',exp:'middle',loc:'гибрид',desc:'Figma, дизайн систем'}
+    ];
+
+    function renderJobs(filterDept='all', filterExp=''){
+      const list = document.getElementById('jobList');
+      list.innerHTML='';
+      jobs.filter(j=> (filterDept==='all' || j.dept===filterDept) && (filterExp===''||j.exp===filterExp))
+        .forEach(j=>{
+          const el = document.createElement('div'); el.className='job-card';
+          el.innerHTML = `<div>
+            <div style="font-weight:700">${j.title}</div>
+            <div class='job-meta'>${j.loc} • ${j.desc}</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div style="color:var(--muted);font-size:13px">${j.exp}</div>
+            <button class='apply' onclick='openApply(${j.id})'>Откликнуться</button>
+          </div>`;
+          list.appendChild(el);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      renderJobs();
+      document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',function(){
+        document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+        this.classList.add('active');
+        const f = this.dataset.filter || '';
+        renderJobs(f||'all');
+      }));
+
+      document.querySelectorAll('[data-exp]').forEach(b=>b.addEventListener('click',function(){
+        const exp = this.dataset.exp;
+        renderJobs(document.querySelector('.chip.active').dataset.filter || 'all', exp);
+      }))
+
+      document.getElementById('applyForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        alert('Спасибо! Ваше резюме отправлено. HR свяжется с вами.');
+        closeApply();
+      })
+    });
+
+    function openApply(id){
+      const modal = document.getElementById('modal');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      // prefills
+      if(id){
+        const job = jobs.find(j=>j.id===id);
+        if(job){
+          document.querySelector('input[name=resume]').placeholder = 'Резюме для ' + job.title;
+        }
+      }
+    }
+    function closeApply(){
+      const modal = document.getElementById('modal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    }
+    function resetFilters(){
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      document.querySelector('.chip[data-filter="all"]').classList.add('active');
+      renderJobs();
+    }
+  </script>
+</body>
+</html>
